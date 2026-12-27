@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>302호: AI와 함께 만든 게임 (MSG 스터디 30기 Week4)</title>
+<meta name="description" content="AI와 함께 공포 RPG 「302호」를 만드는 방법. MSG 스터디 30기 Week4 발표 자료">
+<meta property="og:title" content="302호: AI와 함께 만드는 게임">
+<meta property="og:description" content="AI와 함께 공포 RPG 「302호」를 만드는 방법. MSG 스터디 30기 Week4 발표 자료">
+<meta property="og:image" content="https://boring-km.dev/web-test-pages/room302-making-files/title.webp">
+<style>
+@font-face{font-family:G14;src:url(room302-making-files/Galmuri14.woff2)}
+@font-face{font-family:G11;src:url(room302-making-files/Galmuri11.woff2)}
+@font-face{font-family:G11;font-weight:700;src:url(room302-making-files/Galmuri11-Bold.woff2)}
+:root{--bg:#0e1320;--panel:#151c2e;--ink:#e8ecf4;--mute:#a3afc6;--warm:#ff9a3c;--paper:#efe7cf}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font:36px/1.5 G11,sans-serif;color:var(--ink);word-break:keep-all;cursor:pointer;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+section{position:absolute;inset:0;padding:80px 100px;visibility:hidden;display:flex;flex-direction:column;gap:44px}
+section.on{visibility:visible}
+h1{font:400 105px/1.2 G14}
+h2{font:400 60px/1.3 G14}
+img{display:block;image-rendering:pixelated}
+.warm{color:var(--warm)}
+a{color:var(--warm)}
+.mute{color:var(--mute)}
+.body{flex:1;min-height:0;display:flex;gap:48px;align-items:center;justify-content:center}
+figure{display:flex;flex-direction:column;gap:20px}
+figcaption{color:var(--mute);text-align:center}
+.say{background:var(--paper);color:#2a2620;padding:22px 32px;font-size:36px;line-height:1.45}
+button{font:inherit;font-size:48px;color:var(--ink);background:var(--panel);border:4px solid #3d5a80;width:480px;height:260px;cursor:pointer}
+button::before{content:"▶ ";color:var(--warm)}
+button.on{border-color:var(--warm);color:var(--warm)}
+button.on::before{content:"■ "}
+.full{padding:0}
+.full>img{position:absolute;inset:0;width:1920px;height:1080px}
+.over{position:absolute;left:100px;bottom:90px;max-width:1100px;display:flex;flex-direction:column;gap:20px}
+.arrow{font:60px/1 G14;color:var(--warm)}
+#no{position:absolute;right:40px;bottom:28px;font-size:24px;color:var(--mute)}
+#nav{position:absolute;right:40px;top:36px;display:flex;gap:12px}
+#nav button{width:88px;height:72px;border-width:3px;font:40px/1 G14;background:#151c2ecc}
+#nav button::before{content:none}
+#nav button:hover:enabled{border-color:var(--warm);color:var(--warm)}
+#nav button:disabled{opacity:.3;cursor:default}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible}
+  #stage{position:static;transform:none!important;height:auto;overflow:visible}
+  section{position:relative;height:1080px;visibility:visible;break-after:page;background:var(--bg)}
+  #no,#nav{display:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="full">
+  <img src="room302-making-files/title.webp" alt="눈 내리는 아파트와 숫자 302가 떠 있는 게임 시작 화면">
+  <p class="warm" style="position:absolute;left:100px;top:80px;font-size:48px">MSG 스터디 30기 · Week4</p>
+  <div class="over"><h1>AI와 함께<br>게임 만들기</h1><p>공포 RPG 「302호」를 만드는 방법</p></div>
+</section>
+
+<section>
+  <h2>밤마다 누가 문을 두드리는 공포 게임이에요</h2>
+  <div class="body"><img src="room302-making-files/try-choice.webp" width="1360" height="765" style="image-rendering:auto" alt="어두운 302호 방. 문밖에서 302호를 부르고, 네, 숨을 죽인다, 문을 연다 중에 고르는 화면"></div>
+</section>
+
+<section>
+  <h2>대사는 글 파일에 쓰면 게임에 바로 나와요</h2>
+  <div class="body" style="gap:40px">
+    <div style="width:760px;background:var(--panel);padding:40px;font-size:30px;line-height:1.7"><p class="mute">docs/script/try-knock.md</p><br><p class="warm">## [노크-안내]</p><p>반장: 302호를 부르면 "네"라고만 해. 다른 말은 하지 마. 문도 열지 말고.</p><p class="warm">&gt; 선택</p><p>- "누가 부르는데요?" → [노크-누가]</p><p>- "대답을 안 하면요?" → [노크-안하면]</p></div>
+    <span class="arrow">→</span>
+    <img src="room302-making-files/talk.webp" width="800" height="450" alt="같은 대사를 반장이 말하고 있는 게임 화면">
+  </div>
+  <p style="text-align:center">코드를 몰라도 대사와 선택지를 고칠 수 있어요.</p>
+</section>
+
+<section style="gap:28px;padding-block:60px">
+  <h2>그림은 후보를 여러 개 받아서 골라요</h2>
+  <div class="body" style="display:grid;grid-template-columns:586px 586px;gap:28px 60px;align-content:center">
+    <figure style="gap:0"><img src="room302-making-files/logo-1.webp" width="586" height="330" style="object-fit:cover;object-position:0 0" alt="초록 간판 모양의 302"><span class="say">너무 강조하지 않는 느낌</span></figure>
+    <figure style="gap:0"><img src="room302-making-files/logo-2.webp" width="586" height="330" style="object-fit:cover" alt="302 글자 후보 네 가지"><span class="say">뭔가 음산한 느낌 나게</span></figure>
+    <figure style="gap:0"><img src="room302-making-files/logo-3.webp" width="586" height="330" style="object-fit:cover" alt="더 음산한 302 후보 네 가지"><span class="say">3번 4번 합쳐봐</span></figure>
+    <figure style="gap:0"><img src="room302-making-files/logo-4.webp" width="586" height="330" style="object-fit:cover;object-position:0 0" alt="0 안에 사람이 서 있는 최종 302"><span class="say" style="background:var(--warm)">지금 쓰는 제목</span></figure>
+  </div>
+</section>
+
+<section>
+  <h2>음악은 제 맥미니에서 무료 AI로 뽑아 봤어요</h2>
+  <div class="body">
+    <button data-play="piano">피아노</button><button data-play="synth">신스</button><button data-play="organ">풍금</button>
+  </div>
+  <p style="text-align:center">ACE-Step이라는 공개된 음악 생성 AI예요.<br>돈은 안 드는데, 퀄리티는 솔직히 그럭저럭이에요.</p>
+</section>
+
+<section>
+  <h2>AI는 소리를 못 들어서, 고르는 건 제가 해요</h2>
+  <div class="body" style="display:grid;grid-template-columns:260px 480px 80px 560px;gap:36px 40px;align-content:center;align-items:start;line-height:170px">
+    <p>밤 복도 음악</p><button data-play="bgm-night" style="height:170px">AI 곡</button><span class="arrow" style="line-height:170px">→</span><figure style="gap:14px"><button data-play="new-night" style="height:170px">공개 음악</button><figcaption style="font-size:26px;line-height:1.4;text-align:left">Dark Ambience - Lonely Caverns<br>Dredile · <a href="https://freesound.org/s/241946/" target="_blank" rel="noopener" onclick="event.stopPropagation()">freesound.org/s/241946</a></figcaption></figure>
+    <p>문 소리</p><button data-play="sfx-door-code" style="height:170px">코드로 만든 소리</button><span class="arrow" style="line-height:170px">→</span><figure style="gap:14px"><button data-play="sfx-door-rec" style="height:170px">공개 효과음</button><figcaption style="font-size:26px;line-height:1.4;text-align:left">Door (Opening and Closing)<br>Breviceps · <a href="https://freesound.org/s/457042/" target="_blank" rel="noopener" onclick="event.stopPropagation()">freesound.org/s/457042</a></figcaption></figure>
+  </div>
+  <p style="text-align:center">여덟 곡 중 다섯 곡은 공개된 음악으로 바꿨어요.<br><span class="mute">Freesound: 소리를 나누는 사이트. 누구나 자유롭게 쓸 수 있는 CC0만 골랐어요.</span></p>
+</section>
+
+<section>
+  <h2>보고 싶은 날부터 바로 켜서 해 봐요</h2>
+  <div class="body" style="gap:60px">
+    <div style="width:760px;display:flex;flex-direction:column;gap:24px">
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D2</p><p>둘째 날부터</p></div>
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D4밤</p><p>넷째 날 밤부터</p></div>
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?try=노크</p><p>새로 만든 첫 5분만</p></div>
+    </div>
+    <img src="room302-making-files/corridor-now.webp" width="900" height="506" alt="3층 복도에서 반장과 이야기하는 게임 화면">
+  </div>
+  <p style="text-align:center">주소 뒤에 붙이면 돼요. 처음부터 다시 하지 않아도 고친 곳을 바로 볼 수 있어요.</p>
+</section>
+
+<section style="gap:32px">
+  <h2>지금은 여기까지 왔어요</h2>
+  <div class="body" style="align-items:stretch;gap:40px">
+    <div style="flex:1.15;background:var(--panel);padding:40px 44px;display:flex;flex-direction:column;gap:22px"><h2 class="warm">만들어 본 것</h2>
+      <div><p>처음부터 끝까지 한 판</p><p class="mute" style="font-size:30px">한파 속 아파트에서 닷새를 버티고, 고른 행동에 따라 여섯 엔딩 중 하나를 봐요</p></div>
+      <div><p>물건 구하기</p><p class="mute" style="font-size:30px">집을 뒤지거나 1층 매점에서 사고팔아서 가방에 챙겨요</p></div>
+      <div><p>밤에 몰래 들어가기</p><p class="mute" style="font-size:30px">순찰을 피해 숨으면서 관리사무소 같은 곳을 뒤져요</p></div>
+      <div><p>소리</p><p class="mute" style="font-size:30px">장소마다 다른 음악 여덟 곡과 발소리, 문소리 같은 효과음</p></div>
+    </div>
+    <div style="flex:1;background:var(--panel);padding:40px 44px;display:flex;flex-direction:column;gap:22px"><h2 class="warm">만드는 중</h2>
+      <div><p>더 무서운 새 이야기</p><p class="mute" style="font-size:30px">밤마다 누가 문밖에서 “302호” 하고 불러요. “네”라고만 답하고, 문은 열면 안 돼요</p></div>
+      <div><p>새 이야기에 맞는 그림</p><p class="mute" style="font-size:30px">손자국으로 덮인 현관문처럼 새로 필요한 장면들</p></div>
+    </div>
+  </div>
+  <p style="text-align:center">새 이야기는 첫 5분만 먼저 만들어 봤어요. 해 보니 더 재미있어서 나머지도 바꾸고 있어요.</p>
+</section>
+
+<div id="nav"><button id="prev" aria-label="이전 장">←</button><button id="next" aria-label="다음 장">→</button></div>
+<div id="no"></div>
+</div>
+<script>
+const fileOf = (name) => name;
+const $ = (s) => document.querySelector(s);
+const stage = $('#stage');
+const slides = [...document.querySelectorAll('section')];
+let at = 0;
+const audio = new Audio();
+const buttons = [...document.querySelectorAll('[data-play]')];
+const mark = (b) => buttons.forEach((x) => x.classList.toggle('on', x === b));
+function stop() { audio.pause(); mark(null); }
+audio.onended = stop;
+buttons.forEach((b) => b.addEventListener('click', (e) => {
+  e.stopPropagation(); // 듣기 단추는 다음 장으로 넘기지 않는다
+  b.blur();
+  if (b.classList.contains('on')) return stop();
+  audio.src = fileOf(`room302-making-files/${b.dataset.play}.mp3`);
+  audio.play();
+  mark(b);
+}));
+function show(i) {
+  stop();
+  at = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('on', k === at));
+  $('#no').textContent = `${at + 1} / ${slides.length}`;
+  $('#prev').disabled = at === 0;
+  $('#next').disabled = at === slides.length - 1;
+  history.replaceState(null, '', `#${at + 1}`);
+}
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+$('#nav').addEventListener('click', (e) => {
+  e.stopPropagation(); // 화면 클릭(다음 장)과 겹치지 않게. 꺼진 단추나 사이 틈을 눌러도 넘어가지 않는다
+  const b = e.target.closest('button');
+  if (!b) return;
+  b.blur();
+  show(at + (b.id === 'next' ? 1 : -1));
+});
+addEventListener('resize', fit);
+addEventListener('click', () => show(at + 1));
+addEventListener('contextmenu', (e) => { e.preventDefault(); show(at - 1); });
+addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1));
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(at + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(at - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+fit();
+show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
