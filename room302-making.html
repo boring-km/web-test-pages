@@ -66,12 +66,17 @@ button.on::before{content:"■ "}
   <div class="body"><img src="room302-making-files/try-choice.webp" width="1360" height="765" style="image-rendering:auto" alt="어두운 302호 방. 문밖에서 302호를 부르고, 네, 숨을 죽인다, 문을 연다 중에 고르는 화면"></div>
 </section>
 
+<section class="full">
+  <img src="room302-making-files/peephole.webp" alt="" style="image-rendering:auto;opacity:.45">
+  <div class="over" style="gap:36px"><h1>직접 해 볼게요</h1><p>한파가 오고 보름쯤 지난 밤, 처음으로 누가 문을 두드려요.</p><p><a href="http://localhost:5173/?from=D0노크" target="_blank" rel="noopener" onclick="event.stopPropagation()">게임 열기 ↗</a> <span class="mute" style="font-size:28px">발표하는 컴퓨터에서만 열려요</span></p></div>
+</section>
+
 <section>
   <h2>대사는 글 파일에 쓰면 게임에 바로 나와요</h2>
   <div class="body" style="gap:40px">
-    <div style="width:760px;background:var(--panel);padding:40px;font-size:30px;line-height:1.7"><p class="mute">docs/script/try-knock.md</p><br><p class="warm">## [노크-안내]</p><p>반장: 302호를 부르면 "네"라고만 해. 다른 말은 하지 마. 문도 열지 말고.</p><p class="warm">&gt; 선택</p><p>- "누가 부르는데요?" → [노크-누가]</p><p>- "대답을 안 하면요?" → [노크-안하면]</p></div>
+    <div style="width:760px;background:var(--panel);padding:40px;font-size:30px;line-height:1.7"><p class="mute">docs/script/n0.md</p><br><p class="warm">## [N0-현관]</p><p>반장: 더는 못 받아. 기름이 우리 쓸 것도 모자라.</p><p class="warm">&gt; 선택</p><p>- "밖에 두면 다 얼어 죽어요."</p><p>- (아무 말도 하지 않는다)</p></div>
     <span class="arrow">→</span>
-    <img src="room302-making-files/talk.webp" width="800" height="450" alt="같은 대사를 반장이 말하고 있는 게임 화면">
+    <img src="room302-making-files/lobby-choice.webp" width="800" height="450" style="image-rendering:auto" alt="쇠사슬로 잠근 현관문 밖에 사람들이 서 있고, 같은 선택지 두 개가 떠 있는 게임 화면">
   </div>
   <p style="text-align:center">코드를 몰라도 대사와 선택지를 고칠 수 있어요.</p>
 </section>
@@ -84,6 +89,31 @@ button.on::before{content:"■ "}
     <figure style="gap:0"><img src="room302-making-files/logo-3.webp" width="586" height="330" style="object-fit:cover" alt="더 음산한 302 후보 네 가지"><span class="say">3번 4번 합쳐봐</span></figure>
     <figure style="gap:0"><img src="room302-making-files/logo-4.webp" width="586" height="330" style="object-fit:cover;object-position:0 0" alt="0 안에 사람이 서 있는 최종 302"><span class="say" style="background:var(--warm)">지금 쓰는 제목</span></figure>
   </div>
+</section>
+
+<section>
+  <h2>계단 하나를 여섯 번 그렸어요</h2>
+  <div class="body" style="gap:24px"><figure><img src="room302-making-files/stair-0.webp" alt="계단 1번째" width="264" height="385"><figcaption>1</figcaption></figure><figure><img src="room302-making-files/stair-1.webp" alt="계단 2번째" width="264" height="385"><figcaption>2</figcaption></figure><figure><img src="room302-making-files/stair-2.webp" alt="계단 3번째" width="264" height="385"><figcaption>3</figcaption></figure><figure><img src="room302-making-files/stair-3.webp" alt="계단 4번째" width="264" height="385"><figcaption>4</figcaption></figure><figure><img src="room302-making-files/stair-4.webp" alt="계단 5번째" width="264" height="385"><figcaption>5</figcaption></figure><figure><img src="room302-making-files/stair-5.webp" alt="계단 6번째" width="264" height="385"><figcaption class="warm">지금</figcaption></figure></div>
+  <p style="text-align:center">AI가 낡은 아파트 계단을 한 번에 못 그렸어요. 중간에는 계단이 아니라 사다리처럼 보였어요.</p>
+</section>
+
+<section>
+  <h2>반장 머리도 세 번 만에 정했어요</h2>
+  <div class="body" style="gap:60px;align-items:flex-start;padding-top:20px">
+    <figure style="width:500px"><img src="room302-making-files/banjang-2.webp" width="500" height="500" alt="곱슬머리 반장"><span class="say">머리가 왜 할머니랑 비슷한 느낌이냐 ㅋㅋ</span></figure>
+    <figure style="width:500px"><img src="room302-making-files/banjang-3.webp" width="500" height="500" alt="올백 머리 반장"><span class="say">올백으로 넘기니까 더 이상하잖아..</span></figure>
+    <figure style="width:500px"><img src="room302-making-files/banjang-4c.webp" width="500" height="500" alt="회색 가르마 머리 반장"><span class="say" style="background:var(--warm)">C로 가자.</span></figure>
+  </div>
+</section>
+
+<section>
+  <h2>발자국이 거꾸로 걷고 있었어요</h2>
+  <div class="body">
+    <figure><img src="room302-making-files/peephole-v1.webp" width="800" height="450" style="image-rendering:auto" alt="현관문에서 내다본 복도. 발자국의 발가락이 복도 안쪽을 향한다"><figcaption>처음: 문에서 멀어져요</figcaption></figure>
+    <span class="arrow">→</span>
+    <figure><img src="room302-making-files/peephole.webp" width="800" height="450" style="image-rendering:auto" alt="현관문에서 내다본 복도. 발자국의 발가락이 보는 사람을 향한다"><figcaption class="warm">다시: 이쪽으로 와요</figcaption></figure>
+  </div>
+  <p style="text-align:center">이번에는 AI가 자기 그림을 보고 먼저 알아챘어요.</p>
 </section>
 
 <section>
@@ -104,14 +134,51 @@ button.on::before{content:"■ "}
 </section>
 
 <section>
+  <h2>다 만들었는데 재미가 없었어요</h2>
+  <div style="display:flex;gap:32px"><span class="say">뭔가 스토리가 너무 길어서 지루해지던데 말이야</span><span class="say">재미가 갑자기 확 떨어지네</span></div>
+  <div class="body" style="align-items:stretch;flex:0 1 auto;gap:60px;margin:auto 0">
+    <div style="flex:1;background:var(--panel);padding:36px 44px;display:flex;flex-direction:column;gap:20px"><p class="mute">처음 만든 게임</p><h2>대사 67줄</h2><p>배정, 등록, 서명, 관리비 이야기를 다 들어야 자유롭게 움직여요.</p></div>
+    <div style="flex:1;background:var(--panel);padding:36px 44px;display:flex;flex-direction:column;gap:20px"><p class="warm">새로 짠 첫 5분</p><h2 class="warm">대사 12줄</h2><p>“302호를 부르면 ‘네’라고만 해.”<br>규칙 하나만 듣고 밤을 맞아요.</p></div>
+  </div>
+  <p style="text-align:center">전부 고치기 전에 첫 5분만 만들어 해 봤어요. 이쪽이 더 재미있어서 이야기를 다시 쓰고 있어요.</p>
+</section>
+
+<section>
+  <h2>무서우라고 이런 걸 챙겼어요</h2>
+  <div class="body" style="gap:60px">
+    <img src="room302-making-files/peephole-frost.webp" width="900" height="506" style="image-rendering:auto" alt="현관문 구멍에 성에가 끼고 손바닥 자국이 찍혀 있다">
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+      <div><p class="warm">모습은 안 보여 줘요</p><p style="font-size:30px;color:var(--mute)">노크, 목소리, 성에 자국으로만 알려요</p></div>
+      <div><p class="warm">내가 한 말이 돌아와요</p><p style="font-size:30px;color:var(--mute)">첫날 밤에 한 대답을 나중에 내 목소리로 따라 해요</p></div>
+      <div><p class="warm">소리에 방향이 있어요</p><p style="font-size:30px;color:var(--mute)">발소리와 노크가 옆집에서 우리 집으로 다가와요</p></div>
+      <div><p class="warm">잠들면 음악이 끊겨요</p><p style="font-size:30px;color:var(--mute)">조용한 방에 발소리만 들려요</p></div>
+    </div>
+  </div>
+  <p style="text-align:center">고르는 동안에는 재촉하지 않고, 문이나 벽까지 걸어갈 때만 시간이 흘러요.</p>
+</section>
+
+<section>
+  <h2>버티는 재미도 챙겼어요</h2>
+  <div class="body" style="gap:60px">
+    <img src="room302-making-files/day1.webp" width="900" height="506" style="image-rendering:auto" alt="낮의 3층 복도. 왼쪽 위에 날짜와 체온, 기력이 보인다">
+    <div style="flex:1;display:flex;flex-direction:column;gap:30px">
+      <div><p class="warm">체온과 기력</p><p style="font-size:30px;color:var(--mute)">추우면 체온이, 돌아다니면 기력이 떨어져요</p></div>
+      <div><p class="warm">같이 쓰는 기름과 음식</p><p style="font-size:30px;color:var(--mute)">며칠 치 남았는지 게시판에 적혀 있고, 밤마다 줄어요</p></div>
+      <div><p class="warm">이웃에게 부탁하기</p><p style="font-size:30px;color:var(--mute)">빈 옆집 대신 대답할 사람을 구해요. 매점 아저씨는 삼만 원을 달라고 해요</p></div>
+      <div><p class="warm">고른 대로 남는 결과</p><p style="font-size:30px;color:var(--mute)">옆집 대신 대답하지 않으면 다음 날 이웃 한 명이 없어져요</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
   <h2>보고 싶은 날부터 바로 켜서 해 봐요</h2>
   <div class="body" style="gap:60px">
     <div style="width:760px;display:flex;flex-direction:column;gap:24px">
-      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D2</p><p>둘째 날부터</p></div>
-      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D4밤</p><p>넷째 날 밤부터</p></div>
-      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?try=노크</p><p>새로 만든 첫 5분만</p></div>
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D0노크</p><p>처음 문을 두드리는 밤부터</p></div>
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D1</p><p>첫째 날 낮부터</p></div>
+      <div style="background:var(--panel);padding:44px;display:flex;flex-direction:column;gap:28px;gap:8px;padding:28px 40px"><p class="warm">?from=D1밤</p><p>첫째 날 밤부터</p></div>
     </div>
-    <img src="room302-making-files/corridor-now.webp" width="900" height="506" alt="3층 복도에서 반장과 이야기하는 게임 화면">
+    <img src="room302-making-files/first-knock.webp" width="900" height="506" style="image-rendering:auto" alt="불 꺼진 302호. 누가 문을 두드리고 대답할지 숨을 죽일지 고르는 화면">
   </div>
   <p style="text-align:center">주소 뒤에 붙이면 돼요. 처음부터 다시 하지 않아도 고친 곳을 바로 볼 수 있어요.</p>
 </section>
@@ -120,17 +187,18 @@ button.on::before{content:"■ "}
   <h2>지금은 여기까지 왔어요</h2>
   <div class="body" style="align-items:stretch;gap:40px">
     <div style="flex:1.15;background:var(--panel);padding:40px 44px;display:flex;flex-direction:column;gap:22px"><h2 class="warm">만들어 본 것</h2>
-      <div><p>처음부터 끝까지 한 판</p><p class="mute" style="font-size:30px">한파 속 아파트에서 닷새를 버티고, 고른 행동에 따라 여섯 엔딩 중 하나를 봐요</p></div>
+      <div><p>첫 번째 이야기 한 판</p><p class="mute" style="font-size:30px">한파 속 아파트에서 닷새를 버티고, 고른 행동에 따라 여섯 엔딩 중 하나를 봐요</p></div>
       <div><p>물건 구하기</p><p class="mute" style="font-size:30px">집을 뒤지거나 1층 매점에서 사고팔아서 가방에 챙겨요</p></div>
       <div><p>밤에 몰래 들어가기</p><p class="mute" style="font-size:30px">순찰을 피해 숨으면서 관리사무소 같은 곳을 뒤져요</p></div>
       <div><p>소리</p><p class="mute" style="font-size:30px">장소마다 다른 음악 여덟 곡과 발소리, 문소리 같은 효과음</p></div>
     </div>
-    <div style="flex:1;background:var(--panel);padding:40px 44px;display:flex;flex-direction:column;gap:22px"><h2 class="warm">만드는 중</h2>
-      <div><p>더 무서운 새 이야기</p><p class="mute" style="font-size:30px">밤마다 누가 문밖에서 “302호” 하고 불러요. “네”라고만 답하고, 문은 열면 안 돼요</p></div>
-      <div><p>새 이야기에 맞는 그림</p><p class="mute" style="font-size:30px">손자국으로 덮인 현관문처럼 새로 필요한 장면들</p></div>
+    <div style="flex:1;background:var(--panel);padding:40px 44px;display:flex;flex-direction:column;gap:22px"><h2 class="warm">다시 쓰는 중</h2>
+      <div><p>더 무서운 새 이야기</p><p class="mute" style="font-size:30px">한파 전날 밤부터 첫째 날까지 해 볼 수 있어요</p></div>
+      <div><p>다음은 둘째 날</p><p class="mute" style="font-size:30px">기름이 모자라서 처음으로 아파트 밖에 나가요</p></div>
+      <div><p>새 이야기에 맞는 그림</p><p class="mute" style="font-size:30px">쇠사슬로 잠근 현관문처럼 새로 필요한 장면들</p></div>
     </div>
   </div>
-  <p style="text-align:center">새 이야기는 첫 5분만 먼저 만들어 봤어요. 해 보니 더 재미있어서 나머지도 바꾸고 있어요.</p>
+  <p style="text-align:center">방, 인물, 가방, 매점은 그대로 쓰고 이야기를 새로 쓰고 있어요.</p>
 </section>
 
 <div id="nav"><button id="prev" aria-label="이전 장">←</button><button id="next" aria-label="다음 장">→</button></div>
